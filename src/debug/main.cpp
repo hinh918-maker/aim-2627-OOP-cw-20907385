@@ -28,17 +28,21 @@ public:
     }
 
     Decision submit(const std::string& order_id, int quantity) {
-        for (auto& item : stock_) {
+        if (quantity <= 0) {
+            return {false, "", "invalid quantity"};
+        }
+        for (const auto& item : stock_) {
             const std::string& station_id = item.first;
-            if (!busy_[station_id]) {
-                item.second -= quantity;
-                if (item.second < 0) {
-                    return {false, "", "insufficient stock"};
-                }
-                busy_[station_id] = true;
-                orders_[station_id] = order_id;
-                return {true, station_id, "accepted"};
+            if (busy_[station_id]) {
+                continue;
             }
+            if (item.second < quantity) {
+                return {false, "", "insufficient stock"};
+            }
+            stock_[station_id] -= quantity;
+            busy_[station_id] = true;
+            orders_[station_id] = order_id;
+            return {true, station_id, "accepted"};
         }
         return {false, "", "no available station"};
     }
