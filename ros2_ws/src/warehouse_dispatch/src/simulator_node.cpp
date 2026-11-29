@@ -2,6 +2,7 @@
 #include <std_msgs/msg/string.hpp>
 
 #include <chrono>
+#include <memory>
 #include <thread>
 #include <string>
 
