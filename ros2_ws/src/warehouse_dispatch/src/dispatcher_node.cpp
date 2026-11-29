@@ -6,7 +6,6 @@
 #include <rclcpp/rclcpp.hpp>
 #include <std_msgs/msg/string.hpp>
 
-#include <memory>
 #include <sstream>
 #include <string>
 #include <unordered_map>
